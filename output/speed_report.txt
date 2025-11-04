@@ -1,0 +1,200 @@
+============================================================
+VEHICLE SPEED DETECTION REPORT
+============================================================
+
+Report Generated: 2025-11-04 13:35:57
+
+Total Vehicles: 45
+
+Speed Statistics:
+  Average Speed: 2.40 km/h
+  Median Speed: 1.56 km/h
+  Max Speed: 12.27 km/h
+  Min Speed: 0.06 km/h
+  Std Deviation: 2.34 km/h
+
+Speed Violations (>60 km/h): 0
+Violation Rate: 0.0%
+
+Individual Vehicle Records:
+------------------------------------------------------------
+1. Vehicle ID: 15
+   Speed: 12.27 km/h
+   Time: 13:35:36
+
+2. Vehicle ID: 18
+   Speed: 8.45 km/h
+   Time: 13:35:36
+
+3. Vehicle ID: 13
+   Speed: 0.87 km/h
+   Time: 13:35:37
+
+4. Vehicle ID: 37
+   Speed: 2.90 km/h
+   Time: 13:35:38
+
+5. Vehicle ID: 38
+   Speed: 3.52 km/h
+   Time: 13:35:38
+
+6. Vehicle ID: 17
+   Speed: 2.03 km/h
+   Time: 13:35:38
+
+7. Vehicle ID: 42
+   Speed: 5.71 km/h
+   Time: 13:35:39
+
+8. Vehicle ID: 12
+   Speed: 0.93 km/h
+   Time: 13:35:39
+
+9. Vehicle ID: 19
+   Speed: 2.65 km/h
+   Time: 13:35:39
+
+10. Vehicle ID: 14
+   Speed: 0.70 km/h
+   Time: 13:35:39
+
+11. Vehicle ID: 53
+   Speed: 3.66 km/h
+   Time: 13:35:39
+
+12. Vehicle ID: 66
+   Speed: 1.50 km/h
+   Time: 13:35:39
+
+13. Vehicle ID: 43
+   Speed: 1.95 km/h
+   Time: 13:35:40
+
+14. Vehicle ID: 36
+   Speed: 1.26 km/h
+   Time: 13:35:40
+
+15. Vehicle ID: 62
+   Speed: 1.65 km/h
+   Time: 13:35:40
+
+16. Vehicle ID: 65
+   Speed: 0.75 km/h
+   Time: 13:35:41
+
+17. Vehicle ID: 68
+   Speed: 1.03 km/h
+   Time: 13:35:41
+
+18. Vehicle ID: 49
+   Speed: 0.41 km/h
+   Time: 13:35:41
+
+19. Vehicle ID: 74
+   Speed: 2.50 km/h
+   Time: 13:35:41
+
+20. Vehicle ID: 58
+   Speed: 2.06 km/h
+   Time: 13:35:41
+
+21. Vehicle ID: 83
+   Speed: 5.82 km/h
+   Time: 13:35:42
+
+22. Vehicle ID: 7
+   Speed: 1.43 km/h
+   Time: 13:35:42
+
+23. Vehicle ID: 8
+   Speed: 1.66 km/h
+   Time: 13:35:42
+
+24. Vehicle ID: 11
+   Speed: 0.48 km/h
+   Time: 13:35:43
+
+25. Vehicle ID: 31
+   Speed: 0.95 km/h
+   Time: 13:35:43
+
+26. Vehicle ID: 41
+   Speed: 1.98 km/h
+   Time: 13:35:44
+
+27. Vehicle ID: 67
+   Speed: 1.39 km/h
+   Time: 13:35:44
+
+28. Vehicle ID: 55
+   Speed: 0.37 km/h
+   Time: 13:35:45
+
+29. Vehicle ID: 91
+   Speed: 0.33 km/h
+   Time: 13:35:45
+
+30. Vehicle ID: 3
+   Speed: 1.40 km/h
+   Time: 13:35:46
+
+31. Vehicle ID: 105
+   Speed: 0.06 km/h
+   Time: 13:35:47
+
+32. Vehicle ID: 21
+   Speed: 1.96 km/h
+   Time: 13:35:47
+
+33. Vehicle ID: 22
+   Speed: 1.01 km/h
+   Time: 13:35:48
+
+34. Vehicle ID: 54
+   Speed: 0.95 km/h
+   Time: 13:35:48
+
+35. Vehicle ID: 118
+   Speed: 4.77 km/h
+   Time: 13:35:49
+
+36. Vehicle ID: 114
+   Speed: 3.11 km/h
+   Time: 13:35:49
+
+37. Vehicle ID: 112
+   Speed: 1.39 km/h
+   Time: 13:35:50
+
+38. Vehicle ID: 28
+   Speed: 1.01 km/h
+   Time: 13:35:51
+
+39. Vehicle ID: 128
+   Speed: 0.72 km/h
+   Time: 13:35:52
+
+40. Vehicle ID: 121
+   Speed: 3.69 km/h
+   Time: 13:35:53
+
+41. Vehicle ID: 141
+   Speed: 4.64 km/h
+   Time: 13:35:53
+
+42. Vehicle ID: 142
+   Speed: 6.60 km/h
+   Time: 13:35:53
+
+43. Vehicle ID: 122
+   Speed: 0.59 km/h
+   Time: 13:35:55
+
+44. Vehicle ID: 2
+   Speed: 1.56 km/h
+   Time: 13:35:55
+
+45. Vehicle ID: 146
+   Speed: 3.28 km/h
+   Time: 13:35:56
+

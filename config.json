@@ -1,0 +1,12 @@
+{
+    "video_path": "speed_source.mp4",
+    "pixel_to_meter_ratio": 0.013105878496239958,
+    "roi_y1": 601,
+    "roi_y2": 736,
+    "display_width": 1280,
+    "speed_limit_kmh": 60,
+    "min_contour_area": 500,
+    "max_contour_area": 50000,
+    "tracking_distance_threshold": 100,
+    "vehicle_timeout_frames": 30
+}
