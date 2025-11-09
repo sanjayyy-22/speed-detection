@@ -10,7 +10,8 @@ class VehicleSpeedDetector:
     Based on background subtraction and contour detection
     """
 
-    def __init__(self, video_path, pixel_to_meter_ratio=0.1, roi_y1=200, roi_y2=400, display_width=1280):
+    def __init__(self, video_path, pixel_to_meter_ratio=0.1, roi_y1=200, roi_y2=400,
+                 display_width=1280, use_gmg=True, min_contour_area=500, max_contour_area=50000):
         """
         Initialize the vehicle speed detector
 
@@ -20,11 +21,17 @@ class VehicleSpeedDetector:
             roi_y1: Top y-coordinate of Region of Interest
             roi_y2: Bottom y-coordinate of Region of Interest
             display_width: Maximum width for display windows (does not affect processing)
+            use_gmg: If True, use GMG background subtractor; if False, use MOG2
+            min_contour_area: Minimum contour area for vehicle detection
+            max_contour_area: Maximum contour area for vehicle detection
         """
         self.video_path = video_path
         self.pixel_to_meter_ratio = pixel_to_meter_ratio
         self.roi_y1 = roi_y1
         self.roi_y2 = roi_y2
+        self.use_gmg = use_gmg
+        self.min_contour_area = min_contour_area
+        self.max_contour_area = max_contour_area
 
         # Initialize video capture
         self.cap = cv2.VideoCapture(video_path)
@@ -37,10 +44,39 @@ class VehicleSpeedDetector:
         self.display_scale = min(display_width / self.width, 1.0)
         self.display_height = int(self.height * self.display_scale)
 
-        # Background subtractor - using MOG2 as mentioned in paper
-        self.bg_subtractor = cv2.createBackgroundSubtractorMOG2(
-            history=500, varThreshold=20, detectShadows=True
-        )
+        # Background subtractor - GMG or MOG2
+        if self.use_gmg:
+            # GMG Background Subtractor
+            # Note: GMG was removed from main OpenCV but available in opencv-contrib
+            try:
+                self.bg_subtractor = cv2.bgsegm.createBackgroundSubtractorGMG(
+                    initializationFrames=120,  # Number of frames to initialize background
+                    decisionThreshold=0.8      # Decision threshold for pixel classification
+                )
+                self.learning_period = 120  # GMG needs more frames to learn
+                print("Using GMG Background Subtractor")
+            except AttributeError:
+                print("GMG not available (requires opencv-contrib-python)")
+                print("Falling back to MOG2")
+                self.use_gmg = False
+                self.bg_subtractor = cv2.createBackgroundSubtractorMOG2(
+                    history=500,
+                    varThreshold=16,
+                    detectShadows=True
+                )
+                self.learning_period = 30
+        else:
+            # MOG2 Background Subtractor
+            self.bg_subtractor = cv2.createBackgroundSubtractorMOG2(
+                history=500,
+                varThreshold=16,
+                detectShadows=True
+            )
+            self.learning_period = 30
+            print("Using MOG2 Background Subtractor")
+
+        # Frame counter for learning period
+        self.learning_frames = 0
 
         # Vehicle tracking data
         self.vehicles = {}
@@ -62,6 +98,15 @@ class VehicleSpeedDetector:
             print(f"Display Scale: {self.display_scale:.1%}")
         else:
             print("Display Resolution: Original size")
+
+        if self.use_gmg:
+            print(f"Background Subtractor: GMG (initFrames=120, threshold=0.8)")
+        else:
+            print(f"Background Subtractor: MOG2 (history=500, varThreshold=16)")
+
+        print(f"Learning Period: {self.learning_period} frames")
+        print(f"Min Contour Area: {self.min_contour_area}")
+        print(f"Max Contour Area: {self.max_contour_area}")
         print(f"{'='*60}\n")
 
     def resize_for_display(self, frame):
@@ -93,12 +138,25 @@ class VehicleSpeedDetector:
     def background_subtraction(self, frame):
         """
         Background subtraction to extract foreground objects
+        Supports both GMG and MOG2 algorithms
         """
         # Apply background subtraction
         fg_mask = self.bg_subtractor.apply(frame)
 
-        # Remove shadows (value 127 in MOG2)
-        _, fg_mask = cv2.threshold(fg_mask, 200, 255, cv2.THRESH_BINARY)
+        # During learning period, the mask might be noisy
+        if self.learning_frames < self.learning_period:
+            self.learning_frames += 1
+            # Return empty mask during learning
+            return np.zeros_like(fg_mask)
+
+        if self.use_gmg:
+            # GMG returns binary mask (0 or 255)
+            # Additional thresholding to ensure clean binary output
+            _, fg_mask = cv2.threshold(fg_mask, 127, 255, cv2.THRESH_BINARY)
+        else:
+            # MOG2: Remove shadows (value 127 in MOG2)
+            # Shadows are marked as 127, we want only foreground (255)
+            _, fg_mask = cv2.threshold(fg_mask, 200, 255, cv2.THRESH_BINARY)
 
         return fg_mask
 
@@ -133,7 +191,7 @@ class VehicleSpeedDetector:
             area = cv2.contourArea(contour)
 
             # Filter small contours (noise) and very large ones
-            if area < 500 or area > 50000:
+            if area < self.min_contour_area or area > self.max_contour_area:
                 continue
 
             # Get bounding box
@@ -281,7 +339,7 @@ class VehicleSpeedDetector:
                         x, y, w, h = vdata['bbox']
                         vehicle_img = frame[y:y+h, x:x+w]
                         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-                        filename = f"detected_vehicles/vehicle_{vid}_{speed:.1f}kmh_{timestamp}.jpg"
+                        filename = f"detected_vehicles/vehicle_{vid}{speed:.1f}kmh{timestamp}.jpg"
                         cv2.imwrite(filename, vehicle_img)
 
                     # Record speed
@@ -333,10 +391,18 @@ class VehicleSpeedDetector:
                            cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 0), 2)
 
         # Display statistics
-        cv2.putText(output, f"Vehicles Tracked: {len(self.vehicles)}", (10, 30),
+        bg_method = "GMG" if self.use_gmg else "MOG2"
+        cv2.putText(output, f"BG Method: {bg_method}", (10, 30),
                    cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 255, 255), 2)
-        cv2.putText(output, f"Speed Records: {len(self.speed_records)}", (10, 60),
+        cv2.putText(output, f"Vehicles Tracked: {len(self.vehicles)}", (10, 60),
                    cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 255, 255), 2)
+        cv2.putText(output, f"Speed Records: {len(self.speed_records)}", (10, 90),
+                   cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 255, 255), 2)
+
+        # Show learning status
+        if self.learning_frames < self.learning_period:
+            cv2.putText(output, f"Learning Background: {self.learning_frames}/{self.learning_period}",
+                       (10, 120), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 165, 255), 2)
 
         return output
 
@@ -374,7 +440,7 @@ class VehicleSpeedDetector:
             # Step 1: Pre-processing
             preprocessed = self.preprocess_frame(frame)
 
-            # Step 2: Background Subtraction
+            # Step 2: Background Subtraction (GMG or MOG2)
             fg_mask = self.background_subtraction(preprocessed)
 
             # Step 3: Morphological Operations
@@ -409,7 +475,10 @@ class VehicleSpeedDetector:
 
             # Progress indicator
             if frame_count % 30 == 0:
-                print(f"Processed {frame_count} frames... ({len(self.vehicles)} vehicles tracked)")
+                if self.learning_frames < self.learning_period:
+                    print(f"Learning background model... {self.learning_frames}/{self.learning_period} frames")
+                else:
+                    print(f"Processed {frame_count} frames... ({len(self.vehicles)} vehicles tracked)")
 
         # Cleanup
         self.cap.release()
@@ -427,6 +496,7 @@ class VehicleSpeedDetector:
         print("\n" + "="*60)
         print("DETECTION SUMMARY")
         print("="*60)
+        print(f"Background Method: {'GMG' if self.use_gmg else 'MOG2'}")
         print(f"Total vehicles detected: {self.vehicle_id}")
         print(f"Speed records: {len(self.speed_records)}")
 
@@ -444,13 +514,14 @@ class VehicleSpeedDetector:
         print("="*60 + "\n")
 
 
-if __name__ == "__main__":
+if __name__ == "_main_":
     # Configuration
-    VIDEO_PATH = "input_video.mp4"  # Change to your video path
+    VIDEO_PATH = "speed-source_new.mp4"  # Change to your video path
     PIXEL_TO_METER_RATIO = 0.1  # Adjust based on your camera setup
     ROI_Y1 = 200  # Top of ROI
-    ROI_Y2 = 400  # Bottom of ROI
+    ROI_Y2 = 1200  # Bottom of ROI
     DISPLAY_WIDTH = 1400  # Maximum display width (processing uses original)
+    USE_GMG = True  # Set to True for GMG, False for MOG2
 
     # Create detector instance
     detector = VehicleSpeedDetector(
@@ -458,7 +529,8 @@ if __name__ == "__main__":
         pixel_to_meter_ratio=PIXEL_TO_METER_RATIO,
         roi_y1=ROI_Y1,
         roi_y2=ROI_Y2,
-        display_width=DISPLAY_WIDTH  # NEW: Controls window size
+        display_width=DISPLAY_WIDTH,
+        use_gmg=USE_GMG  # NEW: Choose background subtraction method
     )
 
     # Run detection

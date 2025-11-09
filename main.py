@@ -220,7 +220,7 @@ def main():
     # Get video path
     video_path = input("Enter video file path (default: speed_source.mp4): ").strip()
     if not video_path:
-        video_path = "speed_source.mp4"
+        video_path = "speed-source_new.mp4"
 
     config = None
 

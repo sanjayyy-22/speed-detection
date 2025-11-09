@@ -1,275 +1,41 @@
 {
-    "report_date": "2025-11-04T13:35:58.620719",
-    "total_vehicles": 45,
+    "report_date": "2025-11-07T11:16:28.730581",
+    "total_vehicles": 6,
     "vehicles": [
         {
-            "vehicle_id": 15,
-            "speed_kmh": 12.27,
-            "timestamp": "2025-11-04T13:35:36.548230",
-            "violation": false
-        },
-        {
-            "vehicle_id": 18,
-            "speed_kmh": 8.45,
-            "timestamp": "2025-11-04T13:35:36.991729",
-            "violation": false
-        },
-        {
-            "vehicle_id": 13,
-            "speed_kmh": 0.87,
-            "timestamp": "2025-11-04T13:35:37.202872",
-            "violation": false
-        },
-        {
-            "vehicle_id": 37,
-            "speed_kmh": 2.9,
-            "timestamp": "2025-11-04T13:35:38.299858",
-            "violation": false
-        },
-        {
-            "vehicle_id": 38,
-            "speed_kmh": 3.52,
-            "timestamp": "2025-11-04T13:35:38.519947",
-            "violation": false
-        },
-        {
-            "vehicle_id": 17,
-            "speed_kmh": 2.03,
-            "timestamp": "2025-11-04T13:35:38.742386",
-            "violation": false
-        },
-        {
-            "vehicle_id": 42,
-            "speed_kmh": 5.71,
-            "timestamp": "2025-11-04T13:35:39.057401",
-            "violation": false
-        },
-        {
-            "vehicle_id": 12,
-            "speed_kmh": 0.93,
-            "timestamp": "2025-11-04T13:35:39.195654",
-            "violation": false
-        },
-        {
-            "vehicle_id": 19,
-            "speed_kmh": 2.65,
-            "timestamp": "2025-11-04T13:35:39.337057",
-            "violation": false
-        },
-        {
-            "vehicle_id": 14,
-            "speed_kmh": 0.7,
-            "timestamp": "2025-11-04T13:35:39.624687",
-            "violation": false
-        },
-        {
-            "vehicle_id": 53,
-            "speed_kmh": 3.66,
-            "timestamp": "2025-11-04T13:35:39.624707",
-            "violation": false
-        },
-        {
-            "vehicle_id": 66,
-            "speed_kmh": 1.5,
-            "timestamp": "2025-11-04T13:35:39.764488",
-            "violation": false
-        },
-        {
-            "vehicle_id": 43,
-            "speed_kmh": 1.95,
-            "timestamp": "2025-11-04T13:35:40.159716",
+            "vehicle_id": 46,
+            "speed_kmh": 0.51,
+            "timestamp": "2025-11-07T11:11:51.928216",
             "violation": false
         },
         {
             "vehicle_id": 36,
-            "speed_kmh": 1.26,
-            "timestamp": "2025-11-04T13:35:40.416539",
+            "speed_kmh": 8.34,
+            "timestamp": "2025-11-07T11:11:55.572090",
             "violation": false
         },
         {
-            "vehicle_id": 62,
-            "speed_kmh": 1.65,
-            "timestamp": "2025-11-04T13:35:40.726413",
+            "vehicle_id": 296,
+            "speed_kmh": 2.83,
+            "timestamp": "2025-11-07T11:14:44.623651",
             "violation": false
         },
         {
-            "vehicle_id": 65,
-            "speed_kmh": 0.75,
-            "timestamp": "2025-11-04T13:35:41.004273",
+            "vehicle_id": 290,
+            "speed_kmh": 4.0,
+            "timestamp": "2025-11-07T11:14:45.142364",
             "violation": false
         },
         {
-            "vehicle_id": 68,
-            "speed_kmh": 1.03,
-            "timestamp": "2025-11-04T13:35:41.004276",
+            "vehicle_id": 424,
+            "speed_kmh": 18.88,
+            "timestamp": "2025-11-07T11:16:23.651655",
             "violation": false
         },
         {
-            "vehicle_id": 49,
-            "speed_kmh": 0.41,
-            "timestamp": "2025-11-04T13:35:41.136398",
-            "violation": false
-        },
-        {
-            "vehicle_id": 74,
-            "speed_kmh": 2.5,
-            "timestamp": "2025-11-04T13:35:41.281960",
-            "violation": false
-        },
-        {
-            "vehicle_id": 58,
-            "speed_kmh": 2.06,
-            "timestamp": "2025-11-04T13:35:41.548002",
-            "violation": false
-        },
-        {
-            "vehicle_id": 83,
-            "speed_kmh": 5.82,
-            "timestamp": "2025-11-04T13:35:42.102073",
-            "violation": false
-        },
-        {
-            "vehicle_id": 7,
-            "speed_kmh": 1.43,
-            "timestamp": "2025-11-04T13:35:42.224495",
-            "violation": false
-        },
-        {
-            "vehicle_id": 8,
-            "speed_kmh": 1.66,
-            "timestamp": "2025-11-04T13:35:42.369567",
-            "violation": false
-        },
-        {
-            "vehicle_id": 11,
-            "speed_kmh": 0.48,
-            "timestamp": "2025-11-04T13:35:43.333741",
-            "violation": false
-        },
-        {
-            "vehicle_id": 31,
-            "speed_kmh": 0.95,
-            "timestamp": "2025-11-04T13:35:43.618411",
-            "violation": false
-        },
-        {
-            "vehicle_id": 41,
-            "speed_kmh": 1.98,
-            "timestamp": "2025-11-04T13:35:44.440488",
-            "violation": false
-        },
-        {
-            "vehicle_id": 67,
-            "speed_kmh": 1.39,
-            "timestamp": "2025-11-04T13:35:44.584200",
-            "violation": false
-        },
-        {
-            "vehicle_id": 55,
-            "speed_kmh": 0.37,
-            "timestamp": "2025-11-04T13:35:45.168670",
-            "violation": false
-        },
-        {
-            "vehicle_id": 91,
-            "speed_kmh": 0.33,
-            "timestamp": "2025-11-04T13:35:45.964488",
-            "violation": false
-        },
-        {
-            "vehicle_id": 3,
-            "speed_kmh": 1.4,
-            "timestamp": "2025-11-04T13:35:46.515901",
-            "violation": false
-        },
-        {
-            "vehicle_id": 105,
-            "speed_kmh": 0.06,
-            "timestamp": "2025-11-04T13:35:47.211752",
-            "violation": false
-        },
-        {
-            "vehicle_id": 21,
-            "speed_kmh": 1.96,
-            "timestamp": "2025-11-04T13:35:47.932004",
-            "violation": false
-        },
-        {
-            "vehicle_id": 22,
-            "speed_kmh": 1.01,
-            "timestamp": "2025-11-04T13:35:48.071155",
-            "violation": false
-        },
-        {
-            "vehicle_id": 54,
-            "speed_kmh": 0.95,
-            "timestamp": "2025-11-04T13:35:48.924859",
-            "violation": false
-        },
-        {
-            "vehicle_id": 118,
-            "speed_kmh": 4.77,
-            "timestamp": "2025-11-04T13:35:49.078104",
-            "violation": false
-        },
-        {
-            "vehicle_id": 114,
-            "speed_kmh": 3.11,
-            "timestamp": "2025-11-04T13:35:49.935344",
-            "violation": false
-        },
-        {
-            "vehicle_id": 112,
-            "speed_kmh": 1.39,
-            "timestamp": "2025-11-04T13:35:50.513071",
-            "violation": false
-        },
-        {
-            "vehicle_id": 28,
-            "speed_kmh": 1.01,
-            "timestamp": "2025-11-04T13:35:51.509812",
-            "violation": false
-        },
-        {
-            "vehicle_id": 128,
-            "speed_kmh": 0.72,
-            "timestamp": "2025-11-04T13:35:52.774138",
-            "violation": false
-        },
-        {
-            "vehicle_id": 121,
-            "speed_kmh": 3.69,
-            "timestamp": "2025-11-04T13:35:53.051320",
-            "violation": false
-        },
-        {
-            "vehicle_id": 141,
-            "speed_kmh": 4.64,
-            "timestamp": "2025-11-04T13:35:53.486396",
-            "violation": false
-        },
-        {
-            "vehicle_id": 142,
-            "speed_kmh": 6.6,
-            "timestamp": "2025-11-04T13:35:53.910811",
-            "violation": false
-        },
-        {
-            "vehicle_id": 122,
-            "speed_kmh": 0.59,
-            "timestamp": "2025-11-04T13:35:55.162600",
-            "violation": false
-        },
-        {
-            "vehicle_id": 2,
-            "speed_kmh": 1.56,
-            "timestamp": "2025-11-04T13:35:55.609892",
-            "violation": false
-        },
-        {
-            "vehicle_id": 146,
-            "speed_kmh": 3.28,
-            "timestamp": "2025-11-04T13:35:56.341684",
+            "vehicle_id": 423,
+            "speed_kmh": 44.29,
+            "timestamp": "2025-11-07T11:16:24.165595",
             "violation": false
         }
     ]
